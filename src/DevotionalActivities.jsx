@@ -3,16 +3,16 @@ import { Check, Printer } from 'lucide-react';
 export function DevotionalReading({ content }) {
   return <section className="devotional-reading">
     <div className="reading-heading">
-      <div><span className="section-kicker">LEITURA APROFUNDADA</span><h3>Medite e leve para a vida</h3></div>
-      <span className="reading-time">{content.estimatedMinutes} min de leitura</span>
+      <div><span className="section-kicker">LEITURA E REFLEXÃO</span><h3>Medite e leve para a vida</h3></div>
+      <span className="reading-time">{content.estimatedMinutes} min leitura e reflexão</span>
     </div>
     {content.reading.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
   </section>;
 }
 
-export function DevotionalActivities({ content, answers, reflection, onAnswer, onReflectionChange }) {
+export function DevotionalActivities({ content, answers, reflection, selectedReflectionItems, onAnswer, onReflectionChange, onReflectionItemChange }) {
   return <section className="activities-section">
-    <div className="activity-heading"><span className="section-kicker">PENSE E RESPONDA</span><h3>Verdadeiro ou falso?</h3><p>Escolha uma resposta para conferir a explicação.</p></div>
+    <div className="activity-heading"><span className="section-kicker">PENSE E RESPONDA</span><h3>Perguntas para marcar</h3><p>Marque verdadeiro ou falso e confira a explicação.</p></div>
     <div className="quiz-list">
       {content.quiz.map((question, index) => {
         const answer = answers[index];
@@ -28,6 +28,20 @@ export function DevotionalActivities({ content, answers, reflection, onAnswer, o
       })}
     </div>
 
+    <fieldset className="reflection-checklist">
+      <legend className="section-kicker">LIÇÕES PARA LEVAR COM VOCÊ</legend>
+      {content.reflectionItems.map((item, index) => (
+        <label key={item} className="reflection-check">
+          <input
+            type="checkbox"
+            checked={selectedReflectionItems.includes(index)}
+            onChange={(event) => onReflectionItemChange(index, event.target.checked)}
+          />
+          <span>{item}</span>
+        </label>
+      ))}
+    </fieldset>
+
     <label className="reflection-input">
       <span className="section-kicker">ESCREVA SUA REFLEXÃO</span>
       <strong>{content.reflectionPrompt}</strong>
@@ -37,10 +51,10 @@ export function DevotionalActivities({ content, answers, reflection, onAnswer, o
   </section>;
 }
 
-export function ColoringPage() {
+export function ColoringPage({ devotional, audienceData }) {
   return <section className="coloring-card">
     <div className="coloring-heading">
-      <div><span className="section-kicker">ATIVIDADE CRIATIVA</span><h3>Uma cena para colorir</h3><p>Desenho original inspirado no nascimento de Jesus.</p></div>
+      <div><span className="section-kicker">LIÇÃO PARA IMPRIMIR E PINTAR</span><h3>{devotional.title}</h3><p>Leia a lição, pinte a cena e converse sobre o que aprendeu.</p></div>
       <button className="print-btn" type="button" onClick={() => window.print()}><Printer size={16}/> Imprimir</button>
     </div>
     <svg className="coloring-art" viewBox="0 0 640 440" role="img" aria-labelledby="coloring-title coloring-description">
@@ -71,6 +85,14 @@ export function ColoringPage() {
         <path d="M121 390q-12-16-24 0 11 0 12 12 2-12 12-12zm408 0q-12-16-24 0 11 0 12 12 2-12 12-12z"/>
       </g>
     </svg>
+    <div className="printable-lesson">
+      <h4>O que vamos aprender?</h4>
+      <p>{audienceData.lesson}</p>
+      <h4>Minha missão</h4>
+      <p>{audienceData.activity}</p>
+      <h4>O que quero guardar no coração?</h4>
+      <div className="printable-writing-lines"><span /><span /></div>
+    </div>
     <p className="coloring-note"><Check size={14}/> Você pode imprimir a página e colorir com lápis de cor.</p>
   </section>;
 }

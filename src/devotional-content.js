@@ -67,6 +67,23 @@ const closingStudies = {
   adolescentes: (title) => `Ao final, registre não só a decisão, mas também as razões que a sustentam. Que princípio bíblico orientou você? Que argumento contrário merece ser ouvido com seriedade? Essa revisão não enfraquece sua fé: ajuda a distinguir convicção de impulso. Para “${title}”, estabeleça um próximo passo possível, uma pessoa segura com quem conversar e um limite que proteja a dignidade de todos. Se novos fatos aparecerem, reavalie com honestidade. Convicções maduras permanecem abertas à verdade e assumem responsabilidade por seus efeitos.`,
 };
 
+const guidedReflectionStudies = (audience, title, reference, activity) => {
+  const audienceIntro = {
+    adultos: `Reserve alguns minutos sem pressa para aproximar “${title}” de uma situação real da sua semana. Não procure uma resposta que pareça impressionante; procure uma resposta honesta. Leia ${reference} em sua Bíblia e observe o que o texto diz antes de decidir o que ele significa para você. Se possível, anote uma frase que chamou sua atenção e outra que despertou uma pergunta. A fé amadurece quando podemos apresentar diante de Deus tanto nossas convicções quanto nossas dúvidas, sem transformar a leitura em uma justificativa automática para aquilo que já queríamos fazer.`,
+    criancas: `Vamos descobrir juntos o que “${title}” pode ensinar. Leia ${reference} com um adulto de confiança, ou peça que alguém leia para você. Escute com calma e imagine a cena: quem aparece, o que acontece e como as pessoas podem estar se sentindo? Você pode fazer perguntas; aprender não é saber tudo de primeira. Se uma parte parecer difícil, conversem sobre ela sem medo. Deus nos ensina com paciência, e os adultos também podem aprender quando escutam as crianças. Escolha uma palavra da leitura para guardar na memória e conte por que ela chamou sua atenção.`,
+    'pre-adolescentes': `Separe um momento para pensar com honestidade sobre “${title}” e sobre o que você está vivendo. Leia ${reference} com atenção: que situação aparece, que escolha é feita e quais consequências você percebe? Não é preciso fingir que já tem uma resposta pronta. Anote uma pergunta que gostaria de explorar e converse com alguém confiável se o texto ou a situação trouxer confusão. A Bíblia não precisa ser usada para encerrar uma conversa; ela pode ajudar você a enxergar valores, responsabilidades e possibilidades com mais cuidado.`,
+    adolescentes: `Leia ${reference} com atenção e encare “${title}” como uma questão que merece reflexão, não uma frase pronta. Observe o contexto, quem está falando, a quem e qual problema ou esperança está em jogo. Pergunte que interpretação é sustentada pelo texto e quais conclusões seriam apenas suposições suas. Registrar dúvidas não enfraquece a fé; ajuda a buscar respostas responsáveis. Se consultar outras fontes ou pessoas, considere se elas são confiáveis e se levam a sério tanto o contexto bíblico quanto a dignidade das pessoas afetadas.`,
+  }[audience];
+
+  return [
+    audienceIntro,
+    `Agora observe a ligação entre a leitura e a vida cotidiana. “${title}” pode aparecer em escolhas discretas: na maneira de falar quando há irritação, de cumprir uma responsabilidade, de tratar alguém com quem discordamos ou de reconhecer que precisamos de ajuda. Pense em uma situação concreta, sem expor informações privadas de outras pessoas. O que aconteceu de fato? O que você sentiu? Que necessidade ou valor estava em jogo? Distinguir fatos, sentimentos e interpretações ajuda a evitar respostas impulsivas. A compaixão não exige concordar com tudo, e a verdade não precisa ser usada para ferir. Podemos buscar o bem com clareza, respeito e limites seguros.`,
+    `Faça uma pausa e imagine duas respostas possíveis para essa situação. Para cada uma, considere quem seria afetado, que consequência poderia surgir e se a decisão respeita a dignidade de todos. Uma boa intenção é importante, mas também precisamos prestar atenção aos efeitos das nossas escolhas. Se você perceber que errou, pode reconhecer isso sem se definir pelo erro: diga a verdade, escute quem foi afetado e procure reparar o que estiver ao seu alcance. Reparar nem sempre significa que tudo voltará imediatamente ao normal. Às vezes, a atitude mais responsável é dar tempo, respeitar limites ou pedir a ajuda de alguém confiável.`,
+    `Transforme a reflexão em um passo pequeno e possível. A missão proposta é: ${activity} Antes de agir, verifique se a ideia é segura, respeitosa e adequada à situação; quando envolver outra pessoa, escute e respeite sua resposta. Se o plano depender de algo que você não controla, escolha uma parte que dependa de você. Uma atitude simples, feita com constância, costuma ensinar mais do que uma promessa grandiosa que não conseguimos cumprir. Anote quando pretende agir e o que poderia dificultar esse passo. Preparar-se para um obstáculo não é falta de fé: é usar a sabedoria para continuar fazendo o bem.`,
+    `Para concluir, releia a frase que anotou e responda com sinceridade: o que você aprendeu sobre Deus, sobre as outras pessoas e sobre si? Que pensamento precisa ser revisto? Que apoio pode tornar seu próximo passo mais seguro ou realista? Você pode fazer uma oração com suas próprias palavras, agradecendo, pedindo sabedoria ou contando a Deus o que ainda preocupa. Não use a oração para exigir de si uma mudança instantânea nem para ignorar um problema que precisa de cuidado. Volte a esta reflexão no fim da semana e observe o que mudou. Crescer na fé inclui recomeçar, receber orientação e continuar aprendendo.`,
+  ];
+};
+
 const quizPrompts = {
   adultos: {
     true: (title) => `A mensagem “${title}” deve influenciar decisões e responsabilidades concretas, não apenas sentimentos.`,
@@ -112,6 +129,33 @@ const reflectionPrompts = {
   adolescentes: (title) => `Que dilema real ligado a “${title}” exige equilibrar convicção, respeito e responsabilidade? Que informação ou apoio lhe falta?`,
 };
 
+const reflectionItems = {
+  adultos: (title) => [
+    `Quero levar “${title}” para uma decisão concreta.`,
+    'Vou considerar quem pode ser afetado pelas minhas escolhas.',
+    'Estou disposto a reconhecer um erro e reparar o que for possível.',
+    'Vou buscar conselho confiável antes de agir, se precisar.',
+  ],
+  criancas: (title) => [
+    `Quero praticar “${title}” com uma atitude bondosa.`,
+    'Vou escutar antes de responder.',
+    'Vou pedir ajuda a um adulto de confiança quando precisar.',
+    'Vou contar para alguém o que aprendi.',
+  ],
+  'pre-adolescentes': (title) => [
+    `Quero lembrar de “${title}” quando fizer uma escolha.`,
+    'Vou pensar no que sinto antes de agir.',
+    'Vou respeitar meus limites e os das outras pessoas.',
+    'Vou conversar com alguém confiável se a situação ficar difícil.',
+  ],
+  adolescentes: (title) => [
+    `Quero avaliar “${title}” com honestidade e pensamento crítico.`,
+    'Vou considerar os efeitos da minha escolha sobre outras pessoas.',
+    'Vou respeitar limites, consentimento e dignidade.',
+    'Vou rever minha decisão se surgirem fatos novos.',
+  ],
+};
+
 export function createDevotionalContent(devotional, audience) {
   const audienceData = devotional.audiences.find((item) => item.id === audience);
   const note = dayStudies[devotional.day - 1];
@@ -125,6 +169,7 @@ export function createDevotionalContent(devotional, audience) {
     audienceStudies[audience](devotional.title),
     applicationStudies[audience](devotional.title, audienceData.activity),
     closingStudies[audience](devotional.title),
+    ...guidedReflectionStudies(audience, devotional.title, devotional.reference, audienceData.activity),
   ];
   const wordCount = reading.join(' ').trim().split(/\s+/).length;
   const quiz = [
@@ -138,5 +183,6 @@ export function createDevotionalContent(devotional, audience) {
     estimatedMinutes: Math.ceil(wordCount / 130),
     quiz,
     reflectionPrompt: reflectionPrompts[audience](devotional.title),
+    reflectionItems: audience === 'criancas' ? [] : reflectionItems[audience](devotional.title),
   };
 }

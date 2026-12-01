@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Bell, BookOpen, CalendarDays, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock3, Flame, Heart, LockKeyhole, Menu, RotateCcw, Sparkles, Sprout, Users, X } from 'lucide-react';
 import { devotionals, START_DATE, DAILY_REMINDER_HOUR } from './devotionals';
+import { createDevotionalContent } from './devotional-content';
+import { ColoringPage, DevotionalActivities, DevotionalReading } from './DevotionalActivities';
 
 const AUDIENCES = devotionals[0].audiences;
 const STORAGE_KEY = 'advento-jornada-v1';
@@ -54,9 +56,41 @@ export default function App() {
 
   const devotional = devotionals[selectedDay - 1] || devotionals[0];
   const audienceData = devotional.audiences.find((a) => a.id === audience) || devotional.audiences[0];
+  const activityKey = `${selectedDay}:${audience}`;
+  const devotionalContent = useMemo(() => createDevotionalContent(devotional, audience), [devotional, audience]);
+  const response = saved.responses?.[activityKey] || {};
+  const answers = response.answers || {};
+  const selectedReflectionItems = response.selectedReflectionItems || [];
   const isUnlocked = selectedDay <= unlocked;
   const isDone = !!saved.completed?.[`${selectedDay}:${audience}`];
   const daysLeft = Math.max(0, 29 - unlocked);
+
+  const updateResponse = (update) => {
+    setSaved((previous) => {
+      const previousResponse = previous.responses?.[activityKey] || {};
+      const changes = typeof update === 'function' ? update(previousResponse) : update;
+      return {
+        ...previous,
+        responses: {
+          ...(previous.responses || {}),
+          [activityKey]: { ...previousResponse, ...changes },
+        },
+      };
+    });
+  };
+
+  const handleAnswer = (index, answer) => {
+    updateResponse((previous) => ({ answers: { ...(previous.answers || {}), [index]: answer } }));
+  };
+
+  const handleReflectionItemChange = (index, checked) => {
+    updateResponse((previous) => {
+      const nextItems = new Set(previous.selectedReflectionItems || []);
+      if (checked) nextItems.add(index);
+      else nextItems.delete(index);
+      return { selectedReflectionItems: [...nextItems] };
+    });
+  };
 
   useEffect(() => {
     if (unlocked > 0) setSelectedDay(unlocked);
@@ -362,6 +396,20 @@ export default function App() {
               </button>
               <p className="completion-note">Seu progresso fica salvo neste dispositivo. Você pode desmarcar se precisar corrigir.</p>
             </article>
+            <DevotionalReading content={devotionalContent} />
+            {audience === 'criancas' ? (
+              <ColoringPage devotional={devotional} audienceData={audienceData} />
+            ) : (
+              <DevotionalActivities
+                content={devotionalContent}
+                answers={answers}
+                reflection={response.reflection || ''}
+                selectedReflectionItems={selectedReflectionItems}
+                onAnswer={handleAnswer}
+                onReflectionChange={(reflection) => updateResponse({ reflection })}
+                onReflectionItemChange={handleReflectionItemChange}
+              />
+            )}
             <div className="lesson-nav">
               <button className="nav-btn" disabled={selectedDay === 1} onClick={() => goDay(selectedDay - 1)}>
                 <ChevronLeft size={17} /> Dia anterior
