@@ -351,7 +351,7 @@ export default function App() {
             </div>
             <div className="reflection-card">
               <span className="section-kicker">REFLEXÃO DO DIA</span>
-              <p>{devotional.reflection}</p>
+              <p>{devotionalContent.openingReflection}</p>
             </div>
             <div className="audience-head">
               <div>
